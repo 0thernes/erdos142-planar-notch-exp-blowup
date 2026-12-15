@@ -1,0 +1,39 @@
+'NotchBlowup.NotchGeometry.half_period_eq_horiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.half_period_eq_vert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.convex_seg_le_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.convex_tri_le_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.common_cyclic_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.common_low_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.common_high_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.uniform_stage_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.uniform_gap_exp_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.no_bounded_potential_on_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.arbitrary_scale_rounding_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.yNode_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.binary_tree_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.binary_tree_on_rho_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.binary_tree_finite_potential_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.notch_G_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.translated_notch_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.grid_footprints_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.transTri_area_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.two_anchor_closing_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.strict_potential_half_period_eq_horiz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.strict_potential_half_period_eq_vert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.strict_potential_to_full_of_horizCont' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.strict_continuous_no_bounded_potential_on_R' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.discrete_strict_potential_breaks_half_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,29 @@
+import NotchBlowup
+
+/-! Axiom audit for all flagship theorems of Pillar 10 (`NotchBlowup`). -/
+
+#print axioms NotchBlowup.NotchGeometry.half_period_eq_horiz
+#print axioms NotchBlowup.NotchGeometry.half_period_eq_vert
+#print axioms NotchBlowup.NotchGeometry.convex_seg_le_of_bounded
+#print axioms NotchBlowup.NotchGeometry.convex_tri_le_of_bounded
+#print axioms NotchBlowup.NotchGeometry.common_cyclic_comparisons
+#print axioms NotchBlowup.NotchGeometry.common_low_bridge
+#print axioms NotchBlowup.NotchGeometry.common_high_bridge
+#print axioms NotchBlowup.NotchGeometry.uniform_stage_drop
+#print axioms NotchBlowup.NotchGeometry.uniform_gap_exp_blowup
+#print axioms NotchBlowup.NotchGeometry.no_bounded_potential_on_R
+#print axioms NotchBlowup.BinaryGridAndEscape.arbitrary_scale_rounding_bounds
+#print axioms NotchBlowup.BinaryGridAndEscape.yNode_closed_form
+#print axioms NotchBlowup.BinaryGridAndEscape.binary_tree_reconstruct
+#print axioms NotchBlowup.BinaryGridAndEscape.binary_tree_on_rho_grid
+#print axioms NotchBlowup.BinaryGridAndEscape.binary_tree_finite_potential_le
+#print axioms NotchBlowup.BinaryGridAndEscape.notch_G_lipschitz
+#print axioms NotchBlowup.BinaryGridAndEscape.translated_notch_survives
+#print axioms NotchBlowup.BinaryGridAndEscape.grid_footprints_disjoint
+#print axioms NotchBlowup.BinaryGridAndEscape.transTri_area_exact
+#print axioms NotchBlowup.BinaryGridAndEscape.two_anchor_closing_blowup
+#print axioms NotchBlowup.BinaryGridAndEscape.strict_potential_half_period_eq_horiz
+#print axioms NotchBlowup.BinaryGridAndEscape.strict_potential_half_period_eq_vert
+#print axioms NotchBlowup.BinaryGridAndEscape.strict_potential_to_full_of_horizCont
+#print axioms NotchBlowup.BinaryGridAndEscape.strict_continuous_no_bounded_potential_on_R
+#print axioms NotchBlowup.BinaryGridAndEscape.discrete_strict_potential_breaks_half_period

@@ -1,0 +1,245 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\def\UrlBreaks{\do\_\do\.\do\/\do\-}
+\newcommand{\id}[1]{\nolinkurl{#1}}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title[Planar Notch Exponential Blowup and Distinct-Endpoint Continuity Survival]{%
+Exponential Midpoint-Potential Blowup on the Planar Elsholtz--Roth Notch,\\
+Binary-Grid Translation Disjointness, and Strict Distinct-Endpoint Continuity Survival}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11B25; Secondary 52A40, 26B25, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Elsholtz--Roth potential obstruction, planar notch, exponential oscillation blowup, binary midpoint interpolation, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We resolve Anomalies~\#18 and~\#37 of the High-Strangeness Frontier of Erd\H{o}s Problem~\#142
+in a standalone, zero-Mathlib Lean~4.35.0 formalization (\texttt{NotchBlowup}), establishing an
+exact geometric phase transition for torus midpoint potentials when Elsholtz--Roth's planar notch
+is adjoined to the unnotched first floor at $\beta = 1/10$:
+\begin{enumerate}
+  \item \textbf{Uniform-Gap Exponential Blowup and Full-Set Impossibility (Theorem~\ref{thm:uniform}):}
+  On the notched planar set $R = L \cup H \cup N \subset \Q^2$ with concave notch profile
+  $G(\tau) = (1/10 - \tau)(1 - 8\tau)/(1 + 8\tau)$, every midpoint potential
+  $f : S \to \Q$ satisfying $f(x) + f(z) \ge 2f(y) + \|x - z\|_2^2$ on all mod-$\Z^2$ midpoints
+  with oscillation $K = \sup_S f - \inf_S f$ obeys the stage-doubling drop
+  $f(h_i) - m \ge 2(f(h_{i+1}) - m) + 1/36$ (\id{uniform_stage_drop}). For every rational
+  shrinkage $0 < \eta \le 10^{-4}$ and $n$ stages inside $[1/128, 9/1024]$, this forces
+  $K \ge (2^n - 1)/36$ (\id{uniform_gap_exp_blowup})---exponential in $1/\eta$, in sharp contrast
+  to the linear $\Theta(1/\delta)$ seam law on unnotched floors---and proves that no bounded
+  midpoint potential exists on $R$ (\id{no_bounded_potential_on_R}).
+
+  \item \textbf{Arbitrary-Scale Two-Anchor Binary Grid and Disjoint Translation Footprints (Theorem~\ref{thm:grid}):}
+  For \emph{every} dyadic scale $L_0 \ge 14$ ($\eta = 2^{-L_0}$, $\rho = \eta/16$, $D = \rho/24$),
+  we kernel-certify all exact rational rounding inequalities with uniform notch margin
+  $G(\tau) - u > (23/100)\eta$ (\id{arbitrary_scale_rounding_bounds}), exact finite-midpoint
+  binary tree reconstruction $y_{k-1} = (v_k + y_k)/2$ lying wholly on the grid $\rho\Z^2 \subseteq D\Z^2$
+  (\id{binary_tree_reconstruct}, \id{binary_tree_on_rho_grid}, \id{binary_tree_finite_potential_le}),
+  exact notch Lipschitz constant $G(\tau) - G(\tau + q) \le (26/10)q$ (\id{notch_G_lipschitz}),
+  pairwise disjointness of translated triangles $v + U$ across all distinct $v \neq w \in D\Z^2$
+  (\id{grid_footprints_disjoint}) with $|U| = 2^{-2L_0}/(2\cdot 1024^2)$ (\id{transTri_area_exact}),
+  and the closing two-anchor exponential blowup $K \ge (2^{2^{L_0-10}} - 1)/36 = \exp(\Omega(\delta^{-1/2}))$
+  (\id{two_anchor_closing_blowup}).
+
+  \item \textbf{Distinct-Endpoint Continuity Survival and Discrete Separation (Theorem~\ref{thm:strict}):}
+  Resolving the repeated-endpoint escape question (\texttt{NotchReview142}, Anomaly~\#37 Poke~\#2),
+  we prove that even when repeated endpoints ($x = z$) are \emph{strictly forbidden}
+  (\id{IsStrictPotential}), horizontal continuity alone recovers \emph{all} half-period equalities
+  and the full repeated-endpoint potential law (\id{strict_potential_to_full_of_horizCont}), so
+  \emph{every} unboundedness and exponential-blowup obstruction survives verbatim
+  (\id{strict_continuous_no_bounded_potential_on_R}). Conversely, without horizontal continuity
+  and without repeated endpoints, an explicit $2$-point discrete potential breaks $f(h) = f(\bar{h})$
+  vacuously (\id{discrete_strict_potential_breaks_half_period}), proving the hypothesis is sharp.
+\end{enumerate}
+
+\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
+\emph{open}; this work formalizes geometric obstructions for continuous Behrend-type torus blocks
+rather than resolving asymptotic bounds on $r_k(N)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Geometric Setup}
+
+In the continuous potential formulation of Behrend-type constructions (Elsholtz--Roth), one studies
+a subset $S \subset [0,1)^2$ of the $2$-torus $\mathbb{T}^2 = \mathbb{R}^2 / \Z^2$ carrying a
+midpoint potential $f : S \to \Q$ satisfying
+\begin{equation}
+  f(x) + f(z) \;\ge\; 2 f(y) + \|x - z\|_2^2
+  \qquad\text{whenever } x, y, z \in S \text{ and } x + z \equiv 2y \pmod{\Z^2}.
+  \label{eq:pot}
+\end{equation}
+On an unnotched first-floor block $E(\gamma)$, deleting a seam of measure $\delta$ permits a
+bounded potential with oscillation $K = \Theta(1/\delta)$ (Anomaly~\#18). Anomaly~\#37 asks what
+happens once Elsholtz--Roth's planar notch at $\beta = 1/10$ is adjoined:
+\begin{align*}
+  L &= \bigl\{(s, t) : 0 \le t \le 1/4,\; 0 \le s \le 1/10 - t\bigr\}, \\
+  H &= \bigl\{(s, t) : 0 \le t \le 1/4,\; 1/10 - t \le s \le 1/10 + 3t\bigr\}, \\
+  N &= \bigl\{(s, 1/2 + \tau) : 0 \le \tau < 1/10,\; 0 \le s < G(\tau)\bigr\}, \qquad
+  G(\tau) = \frac{(1/10 - \tau)(1 - 8\tau)}{1 + 8\tau}.
+\end{align*}
+We formalize the entire rational geometry of $R = L \cup H \cup N$ in Lean~4.35.0 over $\Q$
+with zero Mathlib dependencies, proving both the uniform-gap $\exp(\Omega(1/\eta))$ blowup,
+the arbitrary-deletion $\exp(\Omega(\delta^{-1/2}))$ binary-grid architecture, and the sharp
+continuity-vs.-discreteness boundary when repeated endpoints $x = z$ are banned.
+
+\section{Uniform-Gap Exponential Blowup}
+
+Repeated-endpoint mod-$\Z^2$ midpoints ($x = z$) immediately enforce horizontal and vertical
+half-period equalities $f(s, t) = f(s + 1/2, t) = f(s, t + 1/2)$ whenever both endpoints lie in
+$S$ (\id{half_period_eq_horiz}, \id{half_period_eq_vert}), and rational convexity along segments
+and triangles (\id{convex_seg_le_of_bounded}, \id{convex_tri_le_of_bounded}).
+
+\begin{theorem}[Stage Doubling, Uniform Exponential Blowup, and Full-Set Impossibility]
+\label{thm:uniform}
+Let $0 < \eta \le 10^{-4}$ (\id{uniform_stage_drop}, \id{uniform_gap_exp_blowup},
+\id{no_bounded_potential_on_R}) and suppose $f : S \to [m, M]$ satisfies~\eqref{eq:pot} on a set $S$
+containing the $\eta$-shrunk notched configuration on $[1/128, 9/1024]$ with stages
+$a_i = 1/128 + i\eta$ ($0 \le i \le n$, $a_n \le 9/1024$). Then:
+\begin{enumerate}
+  \item Every stage obeys the exact doubling drop
+        $f(h_i) - m \ge 2\bigl(f(h_{i+1}) - m\bigr) + 1/36$,
+        derived from exact common cyclic comparisons (\id{common_cyclic_comparisons}),
+        low-bridge (\id{common_low_bridge}), and high-bridge (\id{common_high_bridge}) identities.
+  \item Iterating across $n$ stages yields the oscillation lower bound
+        $K = M - m \ge (2^n - 1)/36$ (\id{uniform_gap_exp_blowup}).
+  \item Taking $n$ arbitrarily large forces no bounded potential to exist on the full set $R$
+        (\id{no_bounded_potential_on_R}).
+\end{enumerate}
+\end{theorem}
+
+\section{Arbitrary-Scale Two-Anchor Binary Grid and Disjoint Footprints}
+
+To handle arbitrary measurable deletions of area $\delta$ rather than structured gaps, one
+replaces full continuous segments by a finite binary interpolation tree rooted at $Y_i = (u, \tau)$
+using only $d = L_0 + 4$ midpoints per anchor pair.
+
+\begin{theorem}[Binary Grid, Lipschitz Margin, Disjointness, and Closing Blowup]
+\label{thm:grid}
+Fix any $L_0 \ge 14$ (\id{arbitrary_scale_rounding_bounds}--\id{two_anchor_closing_blowup}) and
+set $\eta = 2^{-L_0}$, $\rho = \eta / 16$, $D = \rho / 24 = \eta / 384$,
+and $a_i = 1/128 + i\eta$ for $0 \le i < 2^{L_0 - 10}$. Then:
+\begin{enumerate}
+  \item The rounded parameters $\tau = \rho(1 + \lceil \tau_*/\rho \rceil)$ and
+        $u = \rho\lceil (1 - 8\tau)a_i/\rho \rceil$ satisfy $\rho \le \tau - \tau_* < 2\rho$,
+        $0 \le e < \rho$, $85/1000 < \tau < 87/1000$, and the uniform notch margin
+        $G(\tau) - u > (23/100)\eta$ (\id{arbitrary_scale_rounding_bounds}).
+  \item The binary midpoint sequence $y_{k-1} = (v_k + y_k)/2$ with leaves in the four-point
+        set $\{h_{i,0}, h_{i,\rho}, P_0, P_\rho\}$ exactly reconstructs $y_0 = Y_i$, stays
+        wholly on $\rho\Z^2 \subseteq D\Z^2$ at every depth $0 \le k \le d$, and yields
+        $f(Y_i) \le \max(f(h_{i,0}), f(h_{i,\rho}))$ using only finite midpoints
+        (\id{binary_tree_reconstruct}, \id{binary_tree_on_rho_grid}, \id{binary_tree_finite_potential_le}).
+  \item On $[0, 1/10]$, $G(\tau) - G(\tau + q) \le (26/10)q$ (\id{notch_G_lipschitz}).
+        Consequently, every shift $(p, q)$ in the translation triangle
+        $U = \{0 \le q \le p \le \eta/1024\}$ preserves the notch strictly
+        (\id{translated_notch_survives}), has exact area $|U| = 2^{-2L_0}/(2\cdot 1024^2)$
+        (\id{transTri_area_exact}), and produces pairwise disjoint footprints
+        $(v + U) \cap (w + U) = \emptyset$ for all distinct $v \neq w \in D\Z^2$
+        (\id{grid_footprints_disjoint}).
+  \item Any surviving shift forces the two-anchor oscillation bound
+        $K \ge (2^{2^{L_0-10}} - 1)/36$ (\id{two_anchor_closing_blowup}).
+\end{enumerate}
+\end{theorem}
+
+\section{Strict Distinct-Endpoint Continuity Survival and Sharp Discrete Separation}
+
+A natural objection to Theorem~\ref{thm:uniform} (flagged in \texttt{NotchReview142}, Anomaly~\#37
+Poke~\#2) is that the half-period equality $f(\bar{p}) = f(p)$ uses the degenerate repeated-endpoint
+triple $(p, \bar{p}, p)$ with $x = z$. Define \id{IsStrictPotential}$(S, f)$ by imposing~\eqref{eq:pot}
+\emph{only} on distinct endpoints $x \neq z$, and define horizontal continuity \id{HorizContAt}$(S, f, p)$
+by requiring for every $\varepsilon > 0$ a rational $\delta > 0$ with $p \pm (\delta, 0) \in S$ and
+$|f(p \pm (\delta, 0)) - f(p)| \le \varepsilon$.
+
+\begin{theorem}[Sharp Distinct-Endpoint Dichotomy]
+\label{thm:strict}
+The following sharp continuity-vs.-discreteness separation holds
+(\id{strict_potential_to_full_of_horizCont}, \id{strict_continuous_no_bounded_potential_on_R},
+\id{discrete_strict_potential_breaks_half_period}):
+\begin{enumerate}
+  \item \textbf{Continuity Survival:} Every horizontally continuous strict distinct-endpoint
+        potential on $S$ automatically satisfies the \emph{full} repeated-endpoint potential
+        inequality \id{IsPotential}$(S, f)$ (taking $x = p + (\delta, 0) \neq p - (\delta, 0) = z$
+        with exact midpoint $\bar{p}$ and letting $\delta, \varepsilon \to 0$). In particular,
+        \emph{no} bounded horizontally continuous strict potential exists on $R$.
+  \item \textbf{Discrete Separation:} Without horizontal continuity and without repeated endpoints,
+        the $2$-point set $S = \{h_0, \bar{h}_0\}$ ($h_0 = (1/128, 0)$) with $f(h_0) = 0, f(\bar{h}_0) = 1$
+        satisfies \id{IsStrictPotential}$(S, f)$ vacuously (no distinct pair sums to $2y \pmod{\Z^2}$)
+        and is bounded in $[0, 1]$ while breaking $f(h_0) = f(\bar{h}_0)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Verification Boundaries and Reproducibility}
+
+All $25$ flagship theorems in \texttt{NotchBlowup} compile in Lean~4.35.0
+(\texttt{-DautoImplicit=false}, \texttt{-DwarningAsError=true}) with zero \texttt{sorry}, zero
+\texttt{native\_decide}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}.
+They are independently verified by \texttt{leanchecker --fresh NotchBlowup},
+\texttt{leanexport} $\to$ \texttt{nanoda\_bin 0.4.19}, a live negative tamper test rejecting
+$G(0) = 1/5$, and an exact \texttt{fractions.Fraction} Python oracle
+(\id{scripts/verify_notch_blowup_oracle.py}, which also confirms concrete site counts
+$281$ at $L_0 = 14$ with min margin $0.289725\,\eta$ and $604$ at $L_0 = 15$ with min margin
+$0.286423\,\eta$).
+
+\begin{table}[htbp]
+\centering
+\caption{Verification boundaries for \texttt{NotchBlowup}.}
+\label{tab:bounds10}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+Claim & Machine Witness & Trust Boundary \\
+\midrule
+Uniform-gap blowup $K \ge (2^n - 1)/36$ & \id{uniform_gap_exp_blowup}, \id{no_bounded_potential_on_R} & Lean~4 + \texttt{nanoda\_bin} \\
+All-$L_0 \ge 14$ rounding, binary tree, Lipschitz & \id{arbitrary_scale_rounding_bounds}--\id{notch_G_lipschitz} & Lean~4 + \texttt{nanoda\_bin} \\
+Disjoint $D\Z^2$ footprints, closing $K \ge (2^{2^{L_0-10}}-1)/36$ & \id{grid_footprints_disjoint}, \id{two_anchor_closing_blowup} & Lean~4 + \texttt{nanoda\_bin} \\
+Strict continuity survival vs.\ discrete counterexample & \id{strict_continuous_no_bounded_potential_on_R}, \id{discrete_strict_potential_breaks_half_period} & Lean~4 + \texttt{nanoda\_bin} \\
+Concrete core-site census at $L_0 = 14, 15$ & \id{verify_notch_blowup_oracle.py} & Independent Python \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section*{Disclosure of AI Assistance and Provenance}
+This preprint was developed with AI-assisted proof engineering and typesetting, with every
+formal theorem independently certified by the Lean~4.35.0 kernel, \texttt{leanchecker --fresh},
+and the Rust kernel \texttt{nanoda\_bin 0.4.19}. Full source and cryptographic checksums are
+archived at \url{https://github.com/0thernes/erdos142-planar-notch-exp-blowup}.
+
+\begin{thebibliography}{9}
+\bibitem{ElsholtzRoth}
+C.~Elsholtz, B.~Klahn, and G.~Lipnik (and references to Roth--Behrend torus block potentials),
+cf.\ Erd\H{o}s~\#142 High-Strangeness Frontier Anomalies~\#18 and~\#37.
+\bibitem{Behrend1946}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{32} (1946), 331--332.
+\end{thebibliography}
+
+\end{document}

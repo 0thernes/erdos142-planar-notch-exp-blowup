@@ -1,0 +1,50 @@
+=== MULTI-KERNEL VERIFICATION RECEIPT: NotchBlowup ===
+Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\10_planar_notch_exp_blowup
+Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+[PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (0.77s)
+'NotchBlowup.NotchGeometry.half_period_eq_horiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.half_period_eq_vert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.convex_seg_le_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.convex_tri_le_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.common_cyclic_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.common_low_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.common_high_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.uniform_stage_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.uniform_gap_exp_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.NotchGeometry.no_bounded_potential_on_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.arbitrary_scale_rounding_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.yNode_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.binary_tree_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.binary_tree_on_rho_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.binary_tree_finite_potential_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.notch_G_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.translated_notch_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.grid_footprints_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.transTri_area_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.two_anchor_closing_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.strict_potential_half_period_eq_horiz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.strict_potential_half_period_eq_vert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.strict_potential_to_full_of_horizCont' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.strict_continuous_no_bounded_potential_on_R' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NotchBlowup.BinaryGridAndEscape.discrete_strict_potential_breaks_half_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[PASS] Palomar lean/Solution.lean (-DwarningAsError=true): exit=0 (0.91s)
+[PASS] leanchecker --fresh NotchBlowup: exit=0 (48.83s)
+[PASS] leanexport (24,982,826 B in 1.68s) -> nanoda_bin 0.4.19 (Rust kernel, permitted=['propext', 'Classical.choice', 'Quot.sound']): exit=0 (8.25s)
+       nanoda output: Checked 4872 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+[PASS] Live negative tamper test: REJECTED as expected (exit=1, 0.87s): _tamper_audit_tmp.lean:3:38: error: `grind` failed

@@ -1,0 +1,7 @@
+name = "NotchBlowup"
+version = "1.0.0"
+defaultTargets = ["NotchBlowup"]
+
+[[lean_lib]]
+name = "NotchBlowup"
+moreLeanArgs = ["-DautoImplicit=false"]
