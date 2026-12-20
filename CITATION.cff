@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this formalization or preprint, please cite it as below."
 type: software
-title: "Exponential Midpoint-Potential Blowup on the Planar Elsholtz-Roth Notch, Binary-Grid Translation Disjointness, and Strict Distinct-Endpoint Continuity Survival"
-version: "1.0.0"
-date-released: "2026-12-15"
+title: "Midpoint inequalities on a planar notch and binary grids"
+version: "1.0.2"
+commit: "bb31c496681cf92ee6a8322471de0acbff7036be"
+date-released: "2026-12-16"
 authors:
   - family-names: "Donahue"
     given-names: "Alexander Stephen"

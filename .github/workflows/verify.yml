@@ -3,18 +3,33 @@ name: Verify Lean 4.35.0 Proofs
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check release fields and all tracked file hashes
+        run: |
+          python3 -B -O scripts/check_evidence.py
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            python3 -B -O scripts/check_evidence.py --tag "$GITHUB_REF_NAME"
+          fi
 
       - name: Install elan and Lean 4.35.0
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.35.0
 
@@ -28,4 +43,7 @@ jobs:
 
       - name: Verify SHA-256 cryptographic manifest
         run: |
-          sha256sum -c CHECKSUMS.sha256
+          sha256sum --strict -c CHECKSUMS.sha256
+
+      - name: Enforce core and comparator dependency reports
+        run: python3 -B -O scripts/check_evidence.py --lean

@@ -1,4 +1,11 @@
-# Planar Notch Exponential Blowup & Distinct-Endpoint Continuity Survival
+# Midpoint inequalities on a planar notch and binary grids
+
+[Release evidence and replication](RELEASE_EVIDENCE.md) · [Library reports](NotchBlowup/VerifyAxioms.lean) · [Comparator solution](lean/Solution.lean)
+
+**Scope of the current review.** The uniform separation condition and the distinct-endpoint condition must be distinguished. Finite-grid inequalities require the stated scales and domain. The older study below includes historical terminology. The exact theorem statements determine the proof scope. This edition makes no claim of priority or independent peer review.
+
+## Original study
+
 
 **Author:** Alexander Stephen Donahue (`0_0@0thernes.art`) — Independent Researcher, Spokane, Washington, USA  
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Repository:** [https://github.com/0thernes/erdos142-planar-notch-exp-blowup](https://github.com/0thernes/erdos142-planar-notch-exp-blowup)  
